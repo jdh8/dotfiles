@@ -4,9 +4,14 @@
   away (an A/B, a data-gen run, CI that queues). No `Monitor`, no tracked
   background job, no wakeup chain. It outlives the prompt cache (1 h today,
   5 min under overage) and the session itself is fragile over hours.
-- Instead: launch the job detached, write the in-flight state to memory
-  (what is running, where its output lands, what verdict is owed, the seed),
-  and end the turn. The next session picks it up from the memory index.
+- Instead: queue the job (or launch it detached), write the in-flight state
+  to memory (the pueue task id, where its output lands, what verdict is owed,
+  the seed), and end the turn. The next session picks it up from the memory
+  index.
+- Heavy jobs (anything that saturates the box) go through pueue, one at a
+  time: `pueue add -w <dir> -- '<command>'`, or the project's queue script
+  when it has one (pons: `scripts/queue-ab.sh`). Check `pueue status` before
+  starting anything heavy by hand.
 
 # Turned-off skills
 

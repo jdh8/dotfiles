@@ -1,0 +1,10 @@
+[Unit]
+Description=Pueue daemon: sequential job queue (A/B runs, data-gen)
+
+[Service]
+ExecStart=%h/.cargo/bin/pueued
+# Tasks live in this unit's cgroup: restarting the unit kills the running task.
+Restart=no
+
+[Install]
+WantedBy=default.target
