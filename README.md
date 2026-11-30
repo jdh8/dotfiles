@@ -35,6 +35,7 @@ ln -s ~/src/dotfiles/bash-completion/gpg-takeover.sh.bash ~/.local/share/bash-co
 
 ```sh
 ln -s ~/src/dotfiles/CLAUDE.md ~/.claude/CLAUDE.md
+ln -s ~/src/dotfiles/AGENTS.md ~/.codex/AGENTS.md
 mkdir -p ~/.claude/skills
 for s in ~/src/dotfiles/skills/*/; do ln -s "${s%/}" ~/.claude/skills/; done
 mkdir -p ~/.codex/skills

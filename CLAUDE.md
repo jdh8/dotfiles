@@ -1,3 +1,5 @@
+@~/src/dotfiles/AGENTS.md
+
 # Long-running work
 
 - Never park a session waiting on an event that is more than about an hour
