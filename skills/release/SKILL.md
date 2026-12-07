@@ -1,9 +1,9 @@
 ---
-name: ship
-description: Release a crate/package in the safe order — verify version, push and wait for CI, tag a GitHub release, then publish to the immutable registry (crates.io). Use when the user says "ship", "/ship", "cut a release", "publish this version", or "release X.Y.Z".
+name: release
+description: Release a crate/package in the safe order — verify version, push and wait for CI, tag a GitHub release, then publish to the immutable registry (crates.io). Use when the user says "/release", "cut a release", "publish this version", or "release X.Y.Z".
 ---
 
-# ship
+# release
 
 Order matters: GitHub is fixable, crates.io is forever. Never publish before CI is green.
 
