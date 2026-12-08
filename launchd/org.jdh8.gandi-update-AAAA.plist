@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS counterpart of systemd/user/gandi-update-AAAA.{service,timer} -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>org.jdh8.gandi-update-AAAA</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/jdh8/src/gandi-ipv6-updater</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/jdh8/src/gandi-ipv6-updater/target/release/gandi-ipv6-updater</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/Users/jdh8/Library/Logs/gandi-update-AAAA.log</string>
+</dict>
+</plist>
