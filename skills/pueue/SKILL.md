@@ -1,28 +1,26 @@
 ---
 name: pueue
-description: Harvest the pueue job queue. Read the verdict of each finished task, commit each verdict atomically, pop the read tasks from pueue, then author and queue the follow-up runs, and leave the commits for one signing pass. Use when the user says "/pueue", "read the queue", "harvest the queue", "what finished", "read the verdicts", "queue follow-ups", or when a memory entry owes a verdict for a pueue task that has finished.
+description: Harvest the pueue job queue. Read the verdict of each finished task, commit each verdict atomically, pop the read tasks from pueue, then author and queue the follow-up runs, and leave the commits unsigned for /sign. Use when the user says "/pueue", "read the queue", "harvest the queue", "what finished", "read the verdicts", "queue follow-ups", or when a memory entry owes a verdict for a pueue task that has finished.
 ---
 
 # pueue
 
 The queue is the inbox. A finished task still listed in `pueue status` is an unread verdict, and removing it is the read receipt. So a task is popped only after its verdict is committed, and never by anyone who did not read it.
 
-Take one task through steps 1 to 3 before starting the next, oldest first. Step 4 comes after all of them, and step 5 after the user says they are at the key.
+Take one task through steps 1 to 3 before starting the next, oldest first. Step 4 comes after all of them. The commits stay unsigned until the user runs `/sign`.
 
 ## 0. Take stock
 
 ```sh
 pueue status
 git worktree list
-git rev-parse HEAD                               # BASE for step 5
 git log --format='%G? %h %s' @{upstream}..HEAD   # N = unsigned
 ```
 
 - **Yours:** finished tasks (`Success`, `Failed`, `Killed`) whose Path is this repo or one of its worktrees.
 - **Not yours:** anything Running, Queued, Stashed or Paused, and every other project's task. Name another project's finished tasks in the report; do not read or pop them.
 - For each of yours, find the memory entry naming its id or label. It says what the run measures, where the output lands, the seed, and what is owed. No entry: the command and the script it runs are the spec.
-
-- Unsigned commits already there are an earlier harvest's, still owed step 5: BASE is the parent of the oldest one.
+- Unsigned commits already there are an earlier harvest's, still owed a `/sign`.
 
 Nothing finished: say what is running (and what is unsigned), and stop. Do not wait on it.
 
@@ -48,8 +46,8 @@ One task, one commit. It holds everything the verdict owes (the docs row, the sc
 - Two finished tasks are two commits, even in the same file. Write and commit the first verdict before editing for the second.
 - Follow the project's commit convention. The body carries the numbers, the verdict, the task's label and seed.
 - A decision the project reserves for the user (flipping a default, shipping) is raised in the report, not made.
-- Commit with `--no-gpg-sign`. The key wants a touch per signature, and the project's checks put minutes between commits; nobody sits through that. Step 5 signs them all at once.
-- Do not push unless asked, and never before step 5.
+- Commit with `--no-gpg-sign`. The key wants a touch per signature, and the project's checks put minutes between commits; nobody sits through that. `/sign` signs them all at once.
+- Do not push unless asked, and never before `/sign`.
 
 ## 3. Pop
 
@@ -79,21 +77,8 @@ For each follow-up:
    ```
 
    One fresh seed per experiment, shared by its arms. Add `--after ID` when it only makes sense if another task succeeds. Never `--immediate`, and never start it by hand beside the queue.
-4. Write the in-flight memory entry and its `MEMORY.md` pointer: task id, label, command, commit subject (step 5 rewrites its SHA), seed, log and results paths, worktree, and what is owed when it finishes (which reader, which breakdowns, which files take the numbers).
-
-## 5. Sign
-
-Last, in one pass, and only when the user says they are at the key (a touch nobody answers times out):
-
-```sh
-git rebase --no-ff -S --autostash BASE
-git log --format='%G? %h %s' BASE..HEAD   # all G
-```
-
-- One touch per commit, seconds apart. A missed touch stops the rebase: `git rebase --continue` retries that commit.
-- No hooks or checks run again; the trees are unchanged, only the SHAs are new. A queued worktree keeps its unsigned twin, which is the same tree.
-- Give the signed SHAs after the pass.
+4. Write the in-flight memory entry and its `MEMORY.md` pointer: task id, label, command, commit subject (`/sign` rewrites its SHA), seed, log and results paths, worktree, and what is owed when it finishes (which reader, which breakdowns, which files take the numbers).
 
 ## Report
 
-Per task: the verdict and its commit. Then the ids popped, the ids queued and the question each answers, failed tasks, and decisions waiting on the user. Last line: how many commits are unsigned and the step 5 command with BASE filled in, to run themselves or to answer with "sign". End the turn there; the next session reads the queue.
+Per task: the verdict and its commit. Then the ids popped, the ids queued and the question each answers, failed tasks, and decisions waiting on the user. Last line: how many commits are unsigned, for the user to answer with "sign" (the `/sign` skill) once they are at the key. End the turn there; the next session reads the queue.
