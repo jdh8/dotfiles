@@ -24,7 +24,7 @@ areas, say which skill is off before doing the work without it.
 - Over-engineering reviews/audits, ponytail debt or help: ponytail:ponytail-{audit,debt,help,review}
 - Watching videos: watch:watch
 - TDD, prototypes, domain/ADR modeling, module design: mattpocock-skills:{tdd,prototype,domain-modeling,codebase-design}
-- Code review, PR bodies, setup wizards, writing skills/CLAUDE.md: mattpocock-skills:{code-review,pr,wizard,writing-for-agents}, code-review, simplify, security-review, anthropic-skills:skill-creator
+- Code review, PR bodies, setup wizards, building skills with evals: mattpocock-skills:{code-review,pr,wizard}, code-review, simplify, security-review, anthropic-skills:skill-creator
 - Claude Code config: keybindings-help, fewer-permission-prompts, plugin-authoring, init
 - Recurring or scheduled runs, launching the app: loop, schedule, run
 - Claude API / Anthropic SDK: claude-api
