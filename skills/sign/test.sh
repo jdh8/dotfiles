@@ -40,6 +40,8 @@ commit "two, follow-up to $(git rev-parse --short "$one")"
 two=$(git rev-parse HEAD)
 
 echo "- three, reverts $two" >> CHANGELOG.md
+# Names on disk keep the old SHA; a commit URL follows the new one.
+printf '%s\n' "~/ab/anchor-$one" "runs/$one/log" "https://example.com/commit/$one" > paths.txt
 commit three
 old=$(git rev-parse HEAD)
 
@@ -53,11 +55,13 @@ stale="$(short "$one")|$(short "$two")"
 
 [ "$(git rev-list --count "$base..HEAD")" = 3 ] || fail 'commit count'
 git log --format=%G? "$base..HEAD" | grep -qv '[GU]' && fail 'unsigned commit left'
-git grep -qE "$stale" HEAD && fail 'old SHA left in a file'
+git grep -qE "$stale" HEAD -- ':!paths.txt' && fail 'old SHA left in a file'
 git log --format=%B "$base..HEAD" | grep -qE "$stale" && fail 'old SHA left in a message'
 grep -q "fixes $(short HEAD~2)\$" CHANGELOG.md || fail 'short SHA not rewritten'
 grep -q "reverts $(git rev-parse HEAD~1)\$" CHANGELOG.md || fail 'full SHA not rewritten'
 git log -1 --format=%s HEAD~1 | grep -q "follow-up to $(short HEAD~2)\$" || fail 'message not rewritten'
-[ "$(git diff --numstat "$old" HEAD | cut -f1)" = 2 ] || fail 'more than the SHA lines changed'
+[ "$(git diff --numstat "$old" HEAD -- CHANGELOG.md | cut -f1)" = 2 ] || fail 'more than the SHA lines changed'
+printf '%s\n' "~/ab/anchor-$one" "runs/$one/log" "https://example.com/commit/$(git rev-parse HEAD~2)" |
+    cmp -s - paths.txt || fail 'path names or commit URL'
 [ "$(tail -n1 notes.txt)" = dirty ] || fail 'uncommitted work lost'
 echo PASS

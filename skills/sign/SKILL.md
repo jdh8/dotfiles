@@ -26,7 +26,7 @@ python3 ~/.claude/skills/sign/sign.py [BASE]   # sign.py sits beside this file
 
 Give the command a 10-minute timeout: it waits for the user's key touches.
 
-Working oldest first, the script rebuilds each commit from its tree, swaps in the new SHA wherever a tracked text file or commit message names an already-signed commit (any abbreviation of 7 digits or more, keeping its length), and signs it with one touch. It prints `old -> new` per commit, then the diff between the unsigned and signed HEAD.
+Working oldest first, the script rebuilds each commit from its tree, swaps in the new SHA wherever a tracked text file or commit message names an already-signed commit (any abbreviation of 7 digits or more, keeping its length; a SHA right after `-` or `/` is part of a path or label and stays, except in a `/commit/` URL), and signs it with one touch. It prints `old -> new` per commit, then the diff between the unsigned and signed HEAD.
 
 - Verify the diff holds SHA lines only; if anything else appears, stop and show the user.
 - If signing fails mid-pass, re-run the script: the branch moves only after the last signature, so a failure leaves the repository unchanged.
@@ -36,7 +36,7 @@ Working oldest first, the script rebuilds each commit from its tree, swaps in th
 
 ## 3. Rename what the script cannot reach
 
-Search the project's memory directory and uncommitted files for each old short SHA from the `old -> new` list and replace it: the script updates tracked files and commit messages only. Finish when a search for every old short SHA returns no matches.
+Search the project's memory directory and uncommitted files for each old short SHA from the `old -> new` list and replace it: the script updates tracked files and commit messages only. Keep an old SHA that is part of a name on disk or a job label. Finish when a search for every old short SHA returns only such names.
 
 Leave any worktree used by a queued job alone: it keeps its unsigned twin, which has the same tree.
 

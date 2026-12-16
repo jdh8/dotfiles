@@ -17,7 +17,9 @@ import sys
 import tempfile
 
 SIGNED = "GU"  # %G?: good signature, with or without a trusted key
-SHA = re.compile(rb"(?<![0-9A-Za-z])[0-9a-f]{7,40}(?![0-9A-Za-z])")
+# A SHA after "-" or "/" is part of a name on disk (anchor-1234567, runs/1234567),
+# which signing does not rename. A commit URL is the exception.
+SHA = re.compile(rb"(?<![0-9A-Za-z])(?:(?<![-/])|(?<=/commit/))[0-9a-f]{7,40}(?![0-9A-Za-z])")
 
 
 def git(*args, stdin=None, env=None, check=True):
